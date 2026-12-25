@@ -1,0 +1,75 @@
+<circuit version="1.1.0-SR2" rev="260312" stepSize="1000000" stepsPS="1000000" NLsteps="100000" reaStep="1000000" animate="0" >
+
+<item itemtype="Subcircuit" CircId="Uno-1" mainComp="false" Show_id="true" Show_Val="false" Pos="508,-48" rotation="0" hflip="1" vflip="1" label="Uno-1" idLabPos="0,-20" labelrot="0" valLabPos="-16,20" valLabRot="0" Logic_Symbol="false">
+<mainCompProps MainCompId="mega328-109" Frequency="16 MHz" Program="Motor_Control/build/arduino.avr.uno/Motor_Control.ino.hex" Auto_Load="false" saveEepr="true" MainMcu="true" SerialMon="1" />
+</item>
+
+<item itemtype="Potentiometer" CircId="Potentiometer-2" mainComp="false" ShowProp="Resistance" Show_id="false" Show_Val="true" Pos="716,188" rotation="0" hflip="1" vflip="1" label="Potentiometer-2" idLabPos="-16,-40" labelrot="0" valLabPos="26.9961,-15.7157" valLabRot="0" Resistance="10 kΩ" Value_Ohm="10000 Ω" Slider="false" Scale="1" />
+
+<item itemtype="DcMotor" CircId="DcMotor-3" mainComp="false" Show_id="true" Show_Val="false" Pos="412,12" rotation="0" hflip="1" vflip="1" label="DcMotor-3" idLabPos="-22,-48" labelrot="0" valLabPos="-14,36" valLabRot="0" RPM_Nominal="60 _RPM" Volt_Nominal="5 V" Resistance="100 Ω" />
+
+<item itemtype="Diode" CircId="Diode-4" mainComp="false" Show_id="false" Show_Val="false" Pos="348,-72" rotation="0" hflip="1" vflip="1" label="Diode-4" idLabPos="-16,-24" labelrot="0" valLabPos="-16,6" valLabRot="0" Model="Diode Default" Threshold="0.634767 V" MaxCurrent="1 A" Resistance="0.05 Ω" BrkDownV="0 V" SatCurrent="171.435 nA" EmCoef="2" />
+
+<item itemtype="Battery" CircId="Battery-5" mainComp="false" Show_id="false" Show_Val="false" Pos="288,52" rotation="0" hflip="1" vflip="1" label="Battery-5" idLabPos="-18,-22" labelrot="0" valLabPos="-10,10" valLabRot="0" Voltage="5 V" Resistance="1 mΩ" />
+
+<item itemtype="Ground" CircId="Ground-6" mainComp="false" Show_id="false" Show_Val="false" Pos="652,248" rotation="0" hflip="1" vflip="1" label="Ground-6" idLabPos="-16,8" labelrot="0" valLabPos="-16,20" valLabRot="0" />
+
+<item itemtype="Mosfet" CircId="Mosfet-7" mainComp="false" Show_id="false" Show_Val="false" Pos="356,88" rotation="0" hflip="1" vflip="1" label="Mosfet-7" idLabPos="18,0" labelrot="0" valLabPos="-16,20" valLabRot="0" P_Channel="false" Depletion="false" RDSon="1 Ω" Threshold="3 V" />
+
+<item itemtype="Resistor" CircId="Resistor-8" mainComp="false" ShowProp="Resistance" Show_id="false" Show_Val="true" Pos="476,-136" rotation="0" hflip="1" vflip="1" label="Resistor-8" idLabPos="-16,-24" labelrot="0" valLabPos="-7.9909,9.43247" valLabRot="0" Resistance="220 Ω" />
+
+<item itemtype="Resistor" CircId="Resistor-9" mainComp="false" ShowProp="Resistance" Show_id="false" Show_Val="true" Pos="328,196" rotation="0" hflip="1" vflip="1" label="Resistor-9" idLabPos="-16,-24" labelrot="0" valLabPos="-10.0019,8.5706" valLabRot="0" Resistance="10 kΩ" />
+
+<item itemtype="Node" CircId="Node-10" mainComp="false" Pos="352,140" />
+
+<item itemtype="Node" CircId="Node-11" mainComp="false" Pos="328,124" />
+
+<item itemtype="Node" CircId="Node-12" mainComp="false" Pos="412,152" />
+
+<item itemtype="Node" CircId="Node-13" mainComp="false" Pos="364,36" />
+
+<item itemtype="Node" CircId="Node-14" mainComp="false" Pos="444,36" />
+
+<item itemtype="Node" CircId="Node-15" mainComp="false" Pos="412,148" />
+
+<item itemtype="Connector" uid="Connector-1" startpinid="Uno-1-5V0" endpinid="Potentiometer-2-PinB" pointList="660,48,660,188,732,188" />
+
+<item itemtype="Connector" uid="Connector-3" startpinid="Uno-1-GND1" endpinid="Potentiometer-2-PinA" pointList="660,40,660,188,700,188" />
+
+<item itemtype="Connector" uid="Connector-4" startpinid="Uno-1-9" endpinid="Resistor-8-rPin" pointList="516,48,516,-136,492,-136" />
+
+<item itemtype="Connector" uid="Connector-5" startpinid="Node-10-1" endpinid="Resistor-9-rPin" pointList="352,140,352,196,344,196" />
+
+<item itemtype="Connector" uid="Connector-6" startpinid="Mosfet-7-Sour" endpinid="Node-10-0" pointList="364,104,352,104,352,140" />
+
+<item itemtype="Connector" uid="Connector-7" startpinid="Resistor-9-lPin" endpinid="Node-11-1" pointList="312,196,312,124,328,124" />
+
+<item itemtype="Connector" uid="Connector-8" startpinid="Node-11-2" endpinid="Mosfet-7-Gate" pointList="328,124,340,124,340,88" />
+
+<item itemtype="Connector" uid="Connector-9" startpinid="Node-10-2" endpinid="Node-12-0" pointList="352,140,352,152,412,152" />
+
+<item itemtype="Connector" uid="Connector-10" startpinid="Node-12-2" endpinid="Ground-6-Gnd" pointList="412,152,652,152,652,232" />
+
+<item itemtype="Connector" uid="Connector-11" startpinid="Diode-4-rPin" endpinid="Node-13-1" pointList="364,-72,364,36" />
+
+<item itemtype="Connector" uid="Connector-12" startpinid="Battery-5-lPin" endpinid="Node-13-0" pointList="272,52,272,36,364,36" />
+
+<item itemtype="Connector" uid="Connector-13" startpinid="Node-13-2" endpinid="DcMotor-3-lPin" pointList="364,36,364,12,372,12" />
+
+<item itemtype="Connector" uid="Connector-14" startpinid="Diode-4-lPin" endpinid="Node-14-1" pointList="332,-72,332,-92,464,-92,464,36,444,36" />
+
+<item itemtype="Connector" uid="Connector-15" startpinid="DcMotor-3-rPin" endpinid="Node-14-0" pointList="452,12,452,36,444,36" />
+
+<item itemtype="Connector" uid="Connector-16" startpinid="Node-14-2" endpinid="Mosfet-7-Dren" pointList="444,36,444,72,364,72" />
+
+<item itemtype="Connector" uid="Connector-17" startpinid="Node-15-1" endpinid="Uno-1-GND2" pointList="412,148,516,148,516,88" />
+
+<item itemtype="Connector" uid="Connector-18" startpinid="Battery-5-rPin" endpinid="Node-15-0" pointList="304,52,412,52,412,148" />
+
+<item itemtype="Connector" uid="Connector-19" startpinid="Node-15-2" endpinid="Node-12-1" pointList="412,148,412,152" />
+
+<item itemtype="Connector" uid="Connector-20" startpinid="Resistor-8-lPin" endpinid="Node-11-0" pointList="460,-136,328,-136,328,124" />
+
+<item itemtype="Connector" uid="Connector-2" startpinid="Uno-1-A0" endpinid="Potentiometer-2-PinM" pointList="660,8,660,204,716,204" />
+
+</circuit>
